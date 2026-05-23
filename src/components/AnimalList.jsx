@@ -1,7 +1,7 @@
 import React from 'react'
 import AnimalCard from './AnimalCard';
 
-function AnimalList({ pets, loading }) {
+function AnimalList({ pets, loading, handleDelete }) {
 
   if (loading) {
     return <p> Loading pets... </p>;
@@ -25,6 +25,7 @@ function AnimalList({ pets, loading }) {
       <tbody>
         {pets.map((pet) => (
           <AnimalCard
+            handleDelete={handleDelete}
             key={pet.id}
             pet={pet}
           />

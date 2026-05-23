@@ -39,6 +39,20 @@ function App() {
     fetchPets();
   }, []);
 
+  async function handleDelete(pet) {
+   const { error } = await supabase
+   .from("Pets")
+   .delete()
+   .eq("id", pet.id);
+
+   if (error) {
+    console.error(error.message);
+    return;
+   }
+
+   fetchPets();
+  }
+
   return (
     <>
 
@@ -51,6 +65,7 @@ function App() {
             <AnimalList
               pets={pets}
               loading={loading}
+              handleDelete={handleDelete}
             />} />
         <Route
           path="/add"

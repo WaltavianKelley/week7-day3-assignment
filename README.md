@@ -7,6 +7,8 @@ This app lets users add, view, and delete animals.
 
 -Add Animals
 
+-Delete Animals
+
 -Route between Home and Add Animal pages
 
 ## Run
